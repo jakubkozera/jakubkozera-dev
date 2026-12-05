@@ -16,7 +16,9 @@ export default function ExtensionCard({ extension }: Props) {
           <div className="w-12 h-12 shrink-0 rounded-xl border border-gray-100 bg-gray-50 flex items-center justify-center overflow-hidden">
             <img
               src={extension.iconUrl}
-              alt={extension.name}
+              alt={`${extension.name} VS Code extension icon`}
+              width={48}
+              height={48}
               className="w-full h-full object-contain"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).style.display = 'none';
@@ -77,30 +79,42 @@ export default function ExtensionCard({ extension }: Props) {
         </ul>
 
         {/* CTA buttons */}
-        <div className="flex gap-3 mt-auto">
-          <a
-            href={extension.marketplaceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M17.583 3.218L13.5 2l-4.583 1.218L5 6.5v11l4 2.5 4.5-1.5 4.5 1.5L22 17.5v-11l-4.417-3.282zM13.5 4.08l3.5 1.042v12.756l-3.5-1.167V4.08zm-1 0v12.631l-3.5 1.167V5.122L12.5 4.08zM6 7.3l4.5-1.5v12.6L6 19v-11.7zm12 11.4l-4.5-1.5V5.8l4.5 1.5V18.7z"/>
-            </svg>
-            VS Marketplace
-          </a>
-          <a
-            href={extension.openVsxUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
-              <circle cx="12" cy="12" r="10"/>
-              <path d="M12 8v8M8 12h8"/>
-            </svg>
-            Open VSX
-          </a>
+        <div className="flex flex-col gap-2.5 mt-auto">
+          <div className="flex gap-3">
+            <a
+              href={extension.marketplaceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M17.583 3.218L13.5 2l-4.583 1.218L5 6.5v11l4 2.5 4.5-1.5 4.5 1.5L22 17.5v-11l-4.417-3.282zM13.5 4.08l3.5 1.042v12.756l-3.5-1.167V4.08zm-1 0v12.631l-3.5 1.167V5.122L12.5 4.08zM6 7.3l4.5-1.5v12.6L6 19v-11.7zm12 11.4l-4.5-1.5V5.8l4.5 1.5V18.7z"/>
+              </svg>
+              VS Marketplace
+            </a>
+            <a
+              href={extension.openVsxUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 inline-flex items-center justify-center gap-1.5 rounded-lg border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2"
+            >
+              <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
+                <circle cx="12" cy="12" r="10"/>
+                <path d="M12 8v8M8 12h8"/>
+              </svg>
+              Open VSX
+            </a>
+          </div>
+          {extension.docsUrl && (
+            <a
+              href={extension.docsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-blue-200 bg-blue-50/70 px-4 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-100"
+            >
+              Read Documentation &amp; Guides →
+            </a>
+          )}
         </div>
       </div>
     </article>

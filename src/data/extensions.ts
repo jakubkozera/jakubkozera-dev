@@ -7,6 +7,7 @@ export interface Extension {
   iconUrl: string;
   marketplaceUrl: string;
   openVsxUrl: string;
+  docsUrl?: string;
   tags: string[];
   features: string[];
 }
@@ -16,25 +17,26 @@ export const extensions: Extension[] = [
     id: "jakubkozera.csharp-dev-tools",
     name: "C# Dev Tools",
     description:
-      "A comprehensive toolkit for C# and .NET developers - solution explorer, test generation, JWT tools, NuGet management and more.",
+      "Free all-in-one C# & .NET extension for VS Code, Cursor, and VSCodium — built-in Roslyn LSP, Solution Explorer, NuGet, Test Explorer, Blazor, and AI MCP server.",
     longDescription:
-      "C# Dev Tools supercharges your .NET workflow in VS Code with a full-featured solution explorer, intelligent test generation, a built-in JWT encoder/decoder, NuGet package management, Razor page scaffolding, and much more.",
+      "C# Dev Tools supercharges your .NET workflow in VS Code, Cursor, VSCodium, and Windsurf with a built-in Roslyn language server, full Solution Explorer, NuGet package management, Test Explorer, Blazor & Razor support, EF Core migrations, and an MCP server for AI coding agents.",
     publisher: "Jakub Kozera",
     iconUrl:
       "https://JakubKozera.gallerycdn.vsassets.io/extensions/jakubkozera/csharp-dev-tools/0.29.2/1774460426961/Microsoft.VisualStudio.Services.Icons.Default",
     marketplaceUrl:
       "https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools",
     openVsxUrl: "https://open-vsx.org/extension/JakubKozera/csharp-dev-tools",
-    tags: ["C#", ".NET", "Productivity", "Testing"],
+    docsUrl: "https://jakubkozera.github.io/vsc-csharp-dev-tools/",
+    tags: ["C#", ".NET", "Roslyn LSP", "Blazor", "MCP"],
     features: [
-      "Solution Explorer with full hierarchy",
-      "Automatic test project detection",
-      "Test generation from context menu",
-      "JWT Encoder / Decoder",
-      "NuGet package management",
-      "Razor page scaffolding",
-      "Add New Item with recent templates",
-      "Matches your VS Code icon theme",
+      "Built-in Roslyn C# Language Server & analyzers",
+      "Solution Explorer (.sln & .slnx) + NuGet Manager",
+      "Blazor & Razor autocomplete, quick fixes & formatting",
+      "MCP Server for Claude Code, Cursor & Codex",
+      "Native Test Explorer, coverage & AI test generation",
+      "EF Core Migrations UI & visual runners",
+      "File templates & JSON-to-C# conversion",
+      "100% free — works in VS Code, Cursor & VSCodium",
     ],
   },
   {
