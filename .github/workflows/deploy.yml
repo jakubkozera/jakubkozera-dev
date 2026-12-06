@@ -23,6 +23,12 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout C# Dev Tools docs
+        uses: actions/checkout@v4
+        with:
+          repository: jakubkozera/vsc-csharp-dev-tools
+          path: docs-csharp
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
@@ -32,8 +38,23 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build site
+      - name: Build main site
         run: npm run build
+
+      - name: Install C# Dev Tools docs dependencies
+        working-directory: docs-csharp
+        run: npm ci --legacy-peer-deps
+
+      - name: Build C# Dev Tools docs
+        working-directory: docs-csharp
+        run: npm run build
+        env:
+          PUBLIC_APPINSIGHTS_CONNECTION_STRING: ${{ secrets.PUBLIC_APPINSIGHTS_CONNECTION_STRING }}
+
+      - name: Merge docs into dist/csharp
+        run: |
+          rm -rf dist/csharp
+          cp -r docs-csharp/build dist/csharp
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3

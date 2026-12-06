@@ -26,7 +26,7 @@ export const extensions: Extension[] = [
     marketplaceUrl:
       "https://marketplace.visualstudio.com/items?itemName=JakubKozera.csharp-dev-tools",
     openVsxUrl: "https://open-vsx.org/extension/JakubKozera/csharp-dev-tools",
-    docsUrl: "https://jakubkozera.github.io/vsc-csharp-dev-tools/",
+    docsUrl: "https://jakubkozera.dev/csharp/",
     tags: ["C#", ".NET", "Roslyn LSP", "Blazor", "MCP"],
     features: [
       "Built-in Roslyn C# Language Server & analyzers",
