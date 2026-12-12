@@ -41,7 +41,7 @@ import { courses } from '../../data/courses';
         courses.map((course) => (
           <article class="group bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-lg transition-shadow overflow-hidden">
             <div class="grid md:grid-cols-[320px_1fr]">
-              <a href={`/courses/${course.slug}`} class="block relative">
+              <a href={`/courses/${course.slug}/`} class="block relative">
                 <img
                   src={course.image}
                   alt={course.fullTitle}
@@ -58,7 +58,7 @@ import { courses } from '../../data/courses';
                   ))}
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">
-                  <a href={`/courses/${course.slug}`} class="hover:text-blue-700 transition-colors">
+                  <a href={`/courses/${course.slug}/`} class="hover:text-blue-700 transition-colors">
                     {course.name}
                   </a>
                 </h2>
@@ -98,7 +98,7 @@ import { courses } from '../../data/courses';
 
                 <div class="mt-auto flex flex-wrap gap-3">
                   <a
-                    href={`/courses/${course.slug}`}
+                    href={`/courses/${course.slug}/`}
                     class="inline-flex items-center gap-2 rounded-xl bg-slate-900 hover:bg-slate-700 transition-colors px-5 py-2.5 text-sm font-semibold text-white"
                   >
                     Course details
